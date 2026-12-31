@@ -41,7 +41,7 @@ export const career: Role[] = [
       },
       {
         label: 'Automated Geospatial Analysis',
-        outcome: 'County-by-county models in a few clicks',
+        outcome: 'Shows what matters in every county',
         target: 'research',
       },
       {

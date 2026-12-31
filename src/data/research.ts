@@ -10,8 +10,8 @@ export const research: ResearchProject[] = [
   {
     title: 'Automated Geospatial Analysis',
     summary:
-      'A statewide average hides what happens in each county. I built a web application that reveals it: researchers choose a dataset, and it fits and compares two spatial regression models (GWR and MGWR), tunes them automatically, and returns county-level maps with full statistical summaries. It automated a manual workflow and supported studies of dengue and other diseases, and of housing prices by county.',
-    stack: ['Flask', 'PostgreSQL', 'GeoPandas', 'PySAL', 'MGWR'],
+      'What drives disease or housing prices in one county may not matter in the next. I built a web application that shows researchers where each factor matters most. They choose a dataset, and it runs two spatial models, compares them and maps the results for every county. A workflow once done by hand now takes a few clicks, and it supported studies of dengue, other diseases and housing prices.',
+    stack: ['Flask', 'PostgreSQL', 'GeoPandas', 'PySAL', 'GWR and MGWR spatial models'],
     codeUrl: 'https://github.com/CodeCraftrX/geospatialDataVisualization',
   },
 ]
