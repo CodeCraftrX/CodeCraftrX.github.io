@@ -892,11 +892,6 @@ tbody th,
   margin-top: 60px;
   margin-bottom: 74px;
 }
-.arch.bounded {
-  row-gap: 22px;
-  margin-top: 60px;
-  margin-bottom: 74px;
-}
 .arch .outline {
   fill: none;
   stroke: var(--soft);
@@ -917,9 +912,6 @@ tbody th,
   .arch.roomy {
     column-gap: 20px;
     row-gap: 52px;
-  }
-  .arch.bounded {
-    row-gap: 42px;
   }
   .arch text {
     font-size: 13px;
