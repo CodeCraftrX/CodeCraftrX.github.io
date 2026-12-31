@@ -378,16 +378,24 @@ export const projects: Project[] = [
     context:
       'In the Global Payments internet banking application, confirming that payment records agreed with the bank’s posted transactions was a manual process.',
     solution:
-      'Python FastAPI services reconcile payment records against posted transactions in core banking on a schedule, then store every match and exception in a database. A React interface presents the results for review. Delivered end to end, from the API to the screen.',
+      'Python FastAPI services reconcile payment records against posted transactions in core banking at the end of each day, then store every match and exception in Oracle. A React interface presents the results for review. Delivered end to end, from the API to the screen.',
     decisions:
-      'Reconciliation runs on a schedule, which gives payments time to post before they are compared. The matching rules live in the backend, so every screen shows the same result. Users sign in through OAuth 2.0, and the API checks the signed JWT and the user’s role before returning any payment data.',
-    stack: ['Python', 'FastAPI', 'React', 'OAuth 2.0', 'JWT', 'role-based access control'],
+      'Reconciliation runs at the end of the day, which gives payments time to post before they are compared. The matching rules live in the backend, so every screen shows the same result. Users sign in through OAuth 2.0, and the API checks the signed JWT and the user’s role before returning any payment data.',
+    stack: [
+      'Python',
+      'FastAPI',
+      'React',
+      'Oracle',
+      'OAuth 2.0',
+      'JWT',
+      'role-based access control',
+    ],
     diagram: {
       nodes: [
         { id: 'p', column: 1, lane: 1, label: 'Internet banking', detail: 'Payment records' },
         { id: 'l', column: 1, lane: 2, label: 'Core banking', detail: 'Posted transactions' },
-        { id: 'j', column: 2, lane: 1, label: 'Matching service', detail: 'FastAPI, scheduled' },
-        { id: 'd', column: 3, lane: 1, label: 'Results database', detail: 'Matches, exceptions' },
+        { id: 'j', column: 2, lane: 1, label: 'Matching service', detail: 'FastAPI, end of day' },
+        { id: 'd', column: 3, lane: 1, label: 'Oracle database', detail: 'Matches, exceptions' },
         { id: 'a', column: 4, lane: 1, label: 'Results API', detail: 'JWT and role checks' },
         { id: 'w', column: 5, lane: 1, label: 'React UI', detail: 'Exception review' },
       ],
@@ -399,7 +407,7 @@ export const projects: Project[] = [
         ['a', 'w'],
       ],
       steps: [
-        { label: 'Scheduled run starts', highlights: ['p', 'l', 'j'] },
+        { label: 'End-of-day run starts', highlights: ['p', 'l', 'j'] },
         { label: 'Records compared', highlights: ['j'] },
         { label: 'Results stored', highlights: ['d'] },
         { label: 'Access verified', highlights: ['a'] },

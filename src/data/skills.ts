@@ -20,8 +20,8 @@ export const skills: SkillArea[] = [
   {
     area: 'Cloud and data',
     items:
-      'AWS (Lambda, Fargate, API Gateway, Cognito, DynamoDB, S3, CloudWatch), Redis, PostgreSQL',
-    usedAt: 'Verizon, Georgia State',
+      'AWS (Lambda, Fargate, API Gateway, Cognito, DynamoDB, S3, CloudWatch), Redis, PostgreSQL, Oracle',
+    usedAt: 'Verizon, PNC Bank, Georgia State',
   },
   {
     area: 'System design',
