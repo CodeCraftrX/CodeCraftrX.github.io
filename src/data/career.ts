@@ -20,7 +20,7 @@ export const career: Role[] = [
       },
       {
         label: 'Case Investigation Agent',
-        outcome: 'Decides whether a case is valid',
+        outcome: 'Determines whether a case is valid',
         target: 'mcp',
       },
       {
