@@ -29,6 +29,11 @@ export const skills: SkillArea[] = [
     usedAt: 'Verizon',
   },
   {
+    area: 'Delivery',
+    items: 'Docker, Kubernetes, CI/CD, GitHub Actions, Jenkins, Git',
+    usedAt: 'Across roles',
+  },
+  {
     area: 'Security',
     items:
       'Authentication, authorization, OAuth 2.0, JWT, role-based access, vulnerability remediation across SAST, SCA (open source), IaC, API, container and supply chain findings, Checkmarx, SonarQube',

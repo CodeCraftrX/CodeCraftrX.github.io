@@ -5,7 +5,7 @@ export function Contact() {
     <footer id="contact">
       <h2>What should we build next?</h2>
       <p className="sub">
-        I am open to agentic AI and full stack engineering roles. Ask me about any system on this
+        I enjoy talking about agentic AI and full stack engineering. Ask me about any system on this
         page.
       </p>
       <a className="mail" href={`mailto:${profile.email}`}>
