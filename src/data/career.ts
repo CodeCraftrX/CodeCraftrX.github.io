@@ -63,7 +63,7 @@ export const career: Role[] = [
       },
       {
         label: 'Legacy Application Modernization',
-        outcome: 'From one codebase to an independent React frontend and backend',
+        outcome: 'JSP monolith to a React frontend and FastAPI backend',
       },
     ],
   },
