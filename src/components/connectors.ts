@@ -79,3 +79,58 @@ export function connectByRail(
     head: `M${end + out * HEAD} ${endY - HEAD * 0.75}L${end} ${endY}L${end + out * HEAD} ${endY + HEAD * 0.75}`,
   }
 }
+
+export interface Label {
+  text: string
+  x: number
+  y: number
+  anchor: 'start' | 'middle' | 'end'
+}
+
+/** Two parallel arrows between neighbouring boxes: the call going out and the answer coming back. */
+export function exchange(from: Box, to: Box, request: string, response: string) {
+  const stacked = overlaps(from.x, from.width, to.x, to.width)
+  const apart = 9
+  const arrow = (a: Box, b: Box, offset: number): Connector => {
+    const forward = stacked ? b.y > a.y : b.x > a.x
+    const sign = forward ? 1 : -1
+    const along = (box: Box) => (stacked ? [box.y, box.height] : [box.x, box.width])
+    const across = (stacked ? a.x + a.width / 2 : a.y + a.height / 2) + offset
+    const point = (p: number, q: number) => (stacked ? `${q} ${p}` : `${p} ${q}`)
+    const [aStart, aSize] = along(a)
+    const [bStart, bSize] = along(b)
+    const start = forward ? aStart + aSize : aStart
+    const end = forward ? bStart : bStart + bSize
+    const back = end - sign * HEAD
+    return {
+      line: `M${point(start, across)}L${point(end, across)}`,
+      head: `M${point(back, across - HEAD * 0.75)}L${point(end, across)}L${point(back, across + HEAD * 0.75)}`,
+    }
+  }
+  const labels: Label[] = []
+  const space = stacked
+    ? Math.abs(to.y - from.y) - from.height
+    : Math.abs(to.x - from.x) - from.width
+  if (space < 30) return { arrows: [arrow(from, to, -apart), arrow(to, from, apart)], labels }
+  if (stacked) {
+    const x = from.x + from.width / 2
+    const y = (from.y + from.height + to.y) / 2 + 4
+    labels.push({ text: request, x: x - apart - 8, y, anchor: 'end' })
+    labels.push({ text: response, x: x + apart + 8, y, anchor: 'start' })
+  } else {
+    const x = (from.x + from.width + to.x) / 2
+    const y = from.y + from.height / 2
+    labels.push({ text: request, x, y: y - apart - 9, anchor: 'middle' })
+    labels.push({ text: response, x, y: y + apart + 20, anchor: 'middle' })
+  }
+  return { arrows: [arrow(from, to, -apart), arrow(to, from, apart)], labels }
+}
+
+/** The rectangle around a set of boxes, with room for a caption underneath. */
+export function surround(boxes: Box[], padding: number, caption: number): Box {
+  const left = Math.min(...boxes.map((box) => box.x)) - padding
+  const top = Math.min(...boxes.map((box) => box.y)) - padding
+  const right = Math.max(...boxes.map((box) => box.x + box.width)) + padding
+  const bottom = Math.max(...boxes.map((box) => box.y + box.height)) + caption
+  return { x: left, y: top, width: right - left, height: bottom - top }
+}

@@ -10,34 +10,39 @@ export const projects: Project[] = [
     role: 'Agentic AI Engineer',
     result: {
       headline: '20+ teams',
-      detail:
-        'use all four agents to fix security findings faster. Colleagues in other countries have reached out about them too.',
+      detail: 'use the four agents to resolve security findings faster.',
     },
-    problem:
-      'Security scans report problems faster than teams can fix them, and each type needs a different fix: a SQL injection risk, an exposed password, an unsafe library or a code quality issue.',
-    built:
-      'Four agents inside VS Code and IntelliJ. The Checkmarx agent covers code, open source, API, container, infrastructure as code and supply chain findings. The SCA agent upgrades the unsafe library, then re-scans to confirm the vulnerability is gone.',
-    reasoning:
-      'The findings come from separate scanners, so each scanner has its own agent. Its instructions stay focused, and it can improve without affecting the others. A developer approves every change.',
+    context:
+      'Engineering teams receive findings from several security scanners, and each type calls for a different fix. Resolving them by hand takes engineering time and leaves known vulnerabilities open for longer.',
+    solution:
+      'Four AI agents integrated into VS Code and IntelliJ, one per scanner. Each interprets its findings, applies the fix and re-scans to confirm the issue is resolved. The Checkmarx agent covers code, open source, API, container, infrastructure as code and supply chain findings.',
+    decisions:
+      'One agent per scanner keeps each set of instructions focused and lets the agents evolve independently. A developer reviews and approves every change, so accountability stays with the engineering team.',
     stack: [
       'AI agents',
       'prompt and context engineering',
       'SAST',
-      'Checkmarx',
       'SCA',
+      'Checkmarx',
       'SonarQube',
       'VS Code',
       'IntelliJ',
     ],
     diagram: {
       nodes: [
-        { id: 'f', column: 1, lane: 2.5, label: 'Scan findings', detail: 'Opened in the IDE' },
+        {
+          id: 'f',
+          column: 1,
+          lane: 2.5,
+          label: 'Scan findings',
+          detail: 'Surfaced in the IDE',
+        },
         {
           id: 's',
           column: 2,
           lane: 1,
           label: 'Code scan agent',
-          detail: 'SQL injection, exposed secrets',
+          detail: 'Injection, exposed secrets',
         },
         {
           id: 'c',
@@ -51,11 +56,29 @@ export const projects: Project[] = [
           column: 2,
           lane: 3,
           label: 'SCA agent',
-          detail: 'Upgrades open source libraries',
+          detail: 'Open source libraries',
         },
-        { id: 'q', column: 2, lane: 4, label: 'SonarQube agent', detail: 'Fixes flagged issues' },
-        { id: 'r', column: 3, lane: 2.5, label: 'Re-scan', detail: 'Confirms it is gone' },
-        { id: 'd', column: 4, lane: 2.5, label: 'Developer', detail: 'Approves the change' },
+        {
+          id: 'q',
+          column: 2,
+          lane: 4,
+          label: 'SonarQube agent',
+          detail: 'Code quality issues',
+        },
+        {
+          id: 'r',
+          column: 3,
+          lane: 2.5,
+          label: 'Re-scan',
+          detail: 'Verifies the fix',
+        },
+        {
+          id: 'd',
+          column: 4,
+          lane: 2.5,
+          label: 'Developer',
+          detail: 'Reviews and approves',
+        },
       ],
       edges: [
         ['f', 's'],
@@ -69,224 +92,149 @@ export const projects: Project[] = [
         ['r', 'd'],
       ],
       steps: [
-        { label: 'Read the findings', highlights: ['f'] },
-        { label: 'The right agent makes the fix', highlights: ['s', 'c', 'l', 'q'] },
-        { label: 'Scan again', highlights: ['r'] },
-        { label: 'Developer approves', highlights: ['d'] },
+        {
+          label: 'Findings received',
+          highlights: ['f'],
+        },
+        {
+          label: 'Agent applies the fix',
+          highlights: ['s', 'c', 'l', 'q'],
+        },
+        {
+          label: 'Re-scan verifies it',
+          highlights: ['r'],
+        },
+        {
+          label: 'Developer approves',
+          highlights: ['d'],
+        },
       ],
     },
   },
   {
     id: 'mcp',
-    title: 'MCP Server for AI Agents',
+    title: 'Shared MCP Platform for AI Agents',
     client: 'Bank of America',
     role: 'Agentic AI Engineer',
     result: {
       headline: '30+ tools',
-      detail: 'available to more than 10 AI agents through one server.',
+      detail:
+        'behind one access-controlled server, used by more than 10 AI agents, including our case investigation agent.',
     },
-    problem:
-      'Every agent needs access to internal tools. Connecting each agent to each tool separately repeats the work and the security risk.',
-    built:
-      'I set up an MCP server in Python with FastMCP and integrated it with the agent orchestrator, so other teams’ agents can discover its tools and call them.',
-    reasoning:
-      'A tool is added once and every permitted agent can use it. The server checks the caller’s token and role in one place, before any tool runs.',
+    context:
+      'AI agents built by different teams need controlled access to internal tools. Integrating every agent with every tool separately duplicates effort and makes access harder to govern.',
+    solution:
+      'A Python MCP server built with FastMCP and integrated with the agent orchestrator. Our team operates it and adds tools for agents built by other teams. Our own agent investigates cases: it follows a human investigator’s process, retrieves evidence from past cases, notes, policies and procedures (RAG), and decides whether the case is valid.',
+    decisions:
+      'Each tool is integrated once and governed in one place, with token and role checks before every call. The investigation agent bases its decisions on retrieved evidence and cites its sources, so investigators can verify the outcome.',
     stack: [
       'Python',
       'FastMCP',
       'Model Context Protocol',
       'multi-agent orchestration',
-      'token and role checks',
+      'RAG',
+      'vector search',
+      'LLM API integration',
     ],
     diagram: {
       nodes: [
         {
-          id: 'a',
+          id: 'i',
           column: 1,
           lane: 1,
-          label: 'AI agents',
-          detail: '10+ connected',
+          label: 'Investigation agent',
+          detail: 'Our team',
+        },
+        {
+          id: 'a',
+          column: 1,
+          lane: 2,
+          label: 'Other agents',
+          detail: 'Other teams',
         },
         {
           id: 'o',
           column: 2,
-          lane: 1,
+          lane: 1.5,
           label: 'Orchestrator',
-          detail: 'Routes the work',
-        },
-        {
-          id: 'k',
-          column: 4,
-          lane: 1,
-          label: 'Access check',
-          detail: 'Token and role',
+          detail: 'Routes requests',
         },
         {
           id: 'm',
           column: 3,
-          lane: 1,
+          lane: 1.5,
           label: 'MCP server',
           detail: 'FastMCP, Python',
         },
         {
-          id: 't',
+          id: 'k',
+          column: 4,
+          lane: 1.5,
+          label: 'Access control',
+          detail: 'Token and role',
+        },
+        {
+          id: 'r',
           column: 5,
           lane: 1,
-          label: 'Tools',
-          detail: '30+ registered',
+          label: 'RAG search',
+          detail: 'Cases, notes, policies',
+        },
+        {
+          id: 't',
+          column: 5,
+          lane: 2,
+          label: 'Other tools',
+          detail: '30+ in total',
         },
       ],
       edges: [
+        ['i', 'o'],
         ['a', 'o'],
         ['o', 'm'],
         ['m', 'k'],
+        ['k', 'r'],
         ['k', 't'],
       ],
       steps: [
         {
-          label: 'Agent needs a tool',
-          highlights: ['a'],
+          label: 'Case registered',
+          highlights: ['i'],
         },
         {
-          label: 'Orchestrator routes it',
-          highlights: ['o'],
+          label: 'Agent requests a tool',
+          highlights: ['i', 'o'],
         },
         {
-          label: 'Server finds the tool',
-          highlights: ['m'],
+          label: 'Access verified',
+          highlights: ['m', 'k'],
         },
         {
-          label: 'Token and role checked',
-          highlights: ['k'],
-        },
-        {
-          label: 'Tool runs, result returns',
-          highlights: ['t'],
-        },
-      ],
-    },
-  },
-  {
-    id: 'rag',
-    title: 'Retrieval for Case Investigation',
-    client: 'Bank of America',
-    role: 'Agentic AI Engineer',
-    result: {
-      headline: 'Sourced answers',
-      detail: 'so investigators can check where each one came from.',
-    },
-    problem:
-      'The answer to a new case is often spread across past cases, notes, policies and procedures. Keyword search can miss the ones that are worded differently.',
-    built:
-      'A retrieval-augmented generation (RAG) flow that searches those documents by meaning and gives the model only the relevant passages.',
-    reasoning:
-      'The model answers from retrieved documents instead of its own memory, and shows its sources. That makes an answer something a person can verify.',
-    stack: [
-      'RAG',
-      'vector search',
-      'embeddings',
-      'LLM API integration',
-      'prompt and context engineering',
-    ],
-    diagram: {
-      nodes: [
-        {
-          id: 'c',
-          column: 1,
-          lane: 1,
-          label: 'Past cases',
-          detail: 'And notes',
-        },
-        {
-          id: 'g',
-          column: 1,
-          lane: 2,
-          label: 'Policies',
-          detail: 'And procedures',
-        },
-        {
-          id: 'q',
-          column: 1,
-          lane: 3,
-          label: 'Question',
-          detail: 'From a new case',
-        },
-        {
-          id: 'v',
-          column: 2,
-          lane: 1.5,
-          label: 'Vector index',
-          detail: 'Search by meaning',
-        },
-        {
-          id: 'r',
-          column: 3,
-          lane: 1.5,
-          label: 'Retrieve',
-          detail: 'Closest passages',
-        },
-        {
-          id: 'm',
-          column: 4,
-          lane: 1.5,
-          label: 'LLM',
-          detail: 'Writes from passages',
-        },
-        {
-          id: 'o',
-          column: 5,
-          lane: 1.5,
-          label: 'Answer',
-          detail: 'With its sources',
-        },
-      ],
-      edges: [
-        ['c', 'v'],
-        ['g', 'v'],
-        ['v', 'r'],
-        ['q', 'r'],
-        ['r', 'm'],
-        ['m', 'o'],
-      ],
-      steps: [
-        {
-          label: 'Index the documents',
-          highlights: ['c', 'g', 'v'],
-        },
-        {
-          label: 'Case raises a question',
-          highlights: ['q'],
-        },
-        {
-          label: 'Find close passages',
+          label: 'Evidence retrieved',
           highlights: ['r'],
         },
         {
-          label: 'Write from those only',
-          highlights: ['m'],
-        },
-        {
-          label: 'Answer with sources',
-          highlights: ['o'],
+          label: 'Case validity decided',
+          highlights: ['i'],
         },
       ],
     },
   },
   {
     id: 'marketplace',
-    title: '5G Digital Services Marketplace',
+    title: 'Digital Services Marketplace',
     client: 'Verizon',
     role: 'Software Engineer',
     result: {
       headline: '1M+ requests a day',
-      detail: 'served on AWS. Won a Best Innovation Award at TM Forum Catalyst.',
+      detail: 'served on AWS. Winner of a TM Forum Catalyst Best Innovation Award.',
     },
-    problem:
-      'Customers needed one place to sign up for 5G services and have them provisioned, on a platform that holds up when demand jumps.',
-    built:
-      'Java and Spring Boot services on AWS, using Lambda and Fargate, with health checks, auto scaling and monitoring in CloudWatch.',
-    reasoning:
-      'Containers scale with demand behind a load balancer, which stops sending traffic to any container that fails its health check.',
+    context:
+      'Verizon customers needed a single marketplace to order 5G services and have them provisioned, on a platform that could absorb changes in demand.',
+    solution:
+      'Java and Spring Boot microservices on AWS. Cognito manages sign-in and API Gateway routes each request to the right API. The Spring Boot applications run in containers on Fargate, Lambda handles smaller functions, and data is stored in DynamoDB and S3.',
+    decisions:
+      'As traffic grows, auto scaling adds containers and the load balancer distributes requests across the healthy ones. CloudWatch provides the monitoring and logs needed to operate the platform.',
     stack: [
       'Java',
       'Spring Boot',
@@ -312,35 +260,35 @@ export const projects: Project[] = [
           column: 2,
           lane: 1,
           label: 'Cognito',
-          detail: 'Sign-in',
+          detail: 'Verifies identity',
         },
         {
           id: 'g',
           column: 2,
           lane: 2,
           label: 'API Gateway',
-          detail: 'One entry point',
+          detail: 'Routes to the right API',
         },
         {
           id: 'l',
           column: 3,
           lane: 1,
           label: 'Lambda',
-          detail: 'Short tasks',
+          detail: 'Runs small functions',
         },
         {
           id: 'b',
           column: 3,
           lane: 3,
           label: 'Load balancer',
-          detail: 'Health checks',
+          detail: 'Spreads the traffic',
         },
         {
           id: 'f',
           column: 4,
           lane: 3,
           label: 'Fargate',
-          detail: 'Auto scaling',
+          detail: 'Runs app containers',
         },
         {
           id: 'd',
@@ -360,196 +308,102 @@ export const projects: Project[] = [
         ['f', 'd'],
       ],
       steps: [
-        {
-          label: 'Request arrives',
-          highlights: ['u', 'g'],
-        },
-        {
-          label: 'Identity is checked',
-          highlights: ['c'],
-        },
-        {
-          label: 'Lambda runs short tasks',
-          highlights: ['l'],
-        },
-        {
-          label: 'Containers share the load',
-          highlights: ['b', 'f'],
-        },
-        {
-          label: 'Data is stored',
-          highlights: ['d'],
-        },
+        { label: 'Request received', highlights: ['u'] },
+        { label: 'Identity verified', highlights: ['c'] },
+        { label: 'Routed to the right API', highlights: ['g'] },
+        { label: 'Containers scale with traffic', highlights: ['b', 'f'] },
+        { label: 'Data stored', highlights: ['d'] },
       ],
     },
   },
   {
     id: 'caching',
-    title: 'Caching Microservice',
+    title: 'Low-Latency Caching Microservice',
     client: 'Verizon',
     role: 'Software Engineer',
     result: {
       headline: 'Under 200 ms',
-      detail: 'response time, down from 2.2 seconds.',
+      detail: 'response time, down from 2.2 seconds: a reduction of more than 90%.',
     },
-    problem:
-      'Applications waited on several slow third-party systems every time they needed data, so users waited too.',
-    built:
-      'A Java Spring Boot microservice that collects the data on a schedule with cron jobs and keeps it ready in Redis.',
-    reasoning:
-      'Slow systems are called in the background, never while a user waits. Writes go to the primary and reads to the replica, so neither slows the other. The trade-off is that data is only as fresh as the last scheduled run.',
-    stack: ['Java', 'Spring Boot', 'cron jobs', 'Redis primary and replica', 'microservices'],
+    context:
+      'Applications relied on several third-party systems with slow response times, and every user request carried that delay.',
+    solution:
+      'A Java Spring Boot microservice that answers user requests directly from Redis instead of calling third-party systems. In the background, scheduled jobs collect data from those systems and keep the cache up to date.',
+    decisions:
+      'The request path and the refresh path are separate, so a slow third-party system never delays a user. Writes go to the Redis primary and reads to a replica, which isolates the two workloads. The trade-off is freshness: data is as current as the last scheduled run.',
+    stack: ['Java', 'Spring Boot', 'cron jobs', 'Redis primary and replica'],
     diagram: {
       nodes: [
-        {
-          id: 's',
-          column: 1,
-          lane: 1,
-          label: 'Third-party systems',
-          detail: 'Slow to respond',
-        },
-        {
-          id: 'j',
-          column: 2,
-          lane: 1,
-          label: 'Cron jobs',
-          detail: 'Spring Boot',
-        },
-        {
-          id: 'p',
-          column: 3,
-          lane: 1,
-          label: 'Redis primary',
-          detail: 'Writes',
-        },
-        {
-          id: 'r',
-          column: 3,
-          lane: 2,
-          label: 'Redis replica',
-          detail: 'Reads',
-        },
-        {
-          id: 'a',
-          column: 2,
-          lane: 2,
-          label: 'Service API',
-          detail: 'Spring Boot',
-        },
-        {
-          id: 'u',
-          column: 1,
-          lane: 2,
-          label: 'Applications',
-          detail: 'Ask for data',
-        },
+        { id: 'u', column: 1, lane: 1, label: 'User', detail: 'Through the application' },
+        { id: 'a', column: 2, lane: 1, label: 'Service API', detail: 'Spring Boot' },
+        { id: 'r', column: 3, lane: 1, label: 'Redis replica', detail: 'Serves reads' },
+        { id: 's', column: 1, lane: 2, label: 'Third-party systems', detail: 'Slow to respond' },
+        { id: 'j', column: 2, lane: 2, label: 'Scheduled jobs', detail: 'Cron, Spring Boot' },
+        { id: 'p', column: 3, lane: 2, label: 'Redis primary', detail: 'Takes writes' },
       ],
       edges: [
         ['s', 'j'],
         ['j', 'p'],
         ['p', 'r'],
-        ['r', 'a'],
-        ['a', 'u'],
       ],
+      exchanges: [
+        { from: 'u', to: 'a', request: 'Request', response: 'Response' },
+        { from: 'a', to: 'r', request: 'Read', response: 'Cached data' },
+      ],
+      boundary: { label: 'Caching microservice', nodes: ['a', 'r', 'j', 'p'] },
       steps: [
-        {
-          label: 'Collect on a schedule',
-          highlights: ['s', 'j'],
-        },
-        {
-          label: 'Write to the primary',
-          highlights: ['p'],
-        },
-        {
-          label: 'Copy to the replica',
-          highlights: ['r'],
-        },
-        {
-          label: 'Read from the replica',
-          highlights: ['a'],
-        },
-        {
-          label: 'Reply in under 200 ms',
-          highlights: ['u'],
-        },
+        { label: 'User sends a request', highlights: ['u', 'a'] },
+        { label: 'API reads the cache', highlights: ['a', 'r'] },
+        { label: 'Response returns from cache', highlights: ['r', 'a', 'u'] },
+        { label: 'Jobs collect fresh data', highlights: ['s', 'j'] },
+        { label: 'Cache is updated', highlights: ['p', 'r'] },
       ],
     },
   },
   {
     id: 'reconciliation',
-    title: 'Payment Reconciliation',
+    title: 'Automated Payment Reconciliation',
     client: 'PNC Bank',
     role: 'Software Engineer',
     result: {
       headline: '73% less manual work',
-      detail: 'in reconciling payments.',
+      detail: 'in payment reconciliation.',
     },
-    problem:
-      'In the Global Payments internet banking application, comparing payments with ledger records took a lot of work by hand.',
-    built:
-      'Python and Flask APIs for reconciliation, and the React screens that use them, owned from the endpoint through to the interface.',
-    reasoning:
-      'Every request carries a signed token that the API verifies, and role-based access then limits what that user can see or do. Payment data needs both checks.',
+    context:
+      'In the Global Payments internet banking application, reconciling payments with ledger records depended on manual comparison.',
+    solution:
+      'Python and Flask APIs that compare payment records with ledger records automatically, and a React interface where users review the results. Delivered end to end, from the API to the screen.',
+    decisions:
+      'Users sign in through OAuth 2.0, and the interface sends the signed JWT with every request. The API validates that token, then role-based access control decides which payment data and actions the user can reach. The check runs on the server, before any payment data is returned.',
     stack: ['Python', 'Flask', 'React', 'OAuth 2.0', 'JWT', 'role-based access control'],
     diagram: {
       nodes: [
-        {
-          id: 'u',
-          column: 1,
-          lane: 1.5,
-          label: 'React UI',
-          detail: 'Reconciliation screens',
-        },
-        {
-          id: 'o',
-          column: 2,
-          lane: 1.5,
-          label: 'Sign-in',
-          detail: 'OAuth 2.0, JWT',
-        },
-        {
-          id: 'a',
-          column: 3,
-          lane: 1.5,
-          label: 'Flask APIs',
-          detail: 'Token and role checked',
-        },
-        {
-          id: 'p',
-          column: 4,
-          lane: 1,
-          label: 'Payments',
-        },
-        {
-          id: 'l',
-          column: 4,
-          lane: 2,
-          label: 'Ledger',
-        },
+        { id: 'u', column: 1, lane: 1, label: 'User', detail: 'Reviews payments' },
+        { id: 'w', column: 2, lane: 1, label: 'React UI', detail: 'Global Payments' },
+        { id: 'o', column: 2, lane: 2, label: 'OAuth 2.0', detail: 'Issues a JWT' },
+        { id: 'a', column: 3, lane: 1, label: 'Flask API', detail: 'Validates the JWT' },
+        { id: 'r', column: 4, lane: 1, label: 'Role-based access', detail: 'To payment data' },
+        { id: 'e', column: 4, lane: 2, label: 'Reconcile', detail: 'Compares records' },
+        { id: 'p', column: 5, lane: 1, label: 'Payments', detail: 'Payment records' },
+        { id: 'l', column: 5, lane: 2, label: 'Ledger', detail: 'Ledger records' },
       ],
       edges: [
-        ['u', 'o'],
-        ['o', 'a'],
-        ['a', 'p'],
-        ['a', 'l'],
+        ['u', 'w'],
+        ['p', 'e'],
+        ['l', 'e'],
+      ],
+      exchanges: [
+        { from: 'w', to: 'o', request: 'Sign in', response: 'JWT' },
+        { from: 'w', to: 'a', request: 'Request', response: 'Results' },
+        { from: 'a', to: 'r', request: 'Role', response: 'Results' },
+        { from: 'r', to: 'e', request: 'Allowed', response: 'Results' },
       ],
       steps: [
-        {
-          label: 'User opens a screen',
-          highlights: ['u'],
-        },
-        {
-          label: 'Signed token is issued',
-          highlights: ['o'],
-        },
-        {
-          label: 'API checks token and role',
-          highlights: ['a'],
-        },
-        {
-          label: 'Records are compared',
-          highlights: ['p', 'l'],
-        },
+        { label: 'User signs in', highlights: ['u', 'w', 'o'] },
+        { label: 'API validates the token', highlights: ['w', 'a'] },
+        { label: 'Role limits payment data', highlights: ['r'] },
+        { label: 'Records compared', highlights: ['e', 'p', 'l'] },
+        { label: 'Permitted results shown', highlights: ['r', 'a', 'w', 'u'] },
       ],
     },
   },

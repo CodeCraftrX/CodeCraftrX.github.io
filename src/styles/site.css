@@ -884,3 +884,64 @@ tbody th,
     grid-area: auto;
   }
 }
+
+/* Diagrams with a request and response path need room for labels and a boundary. */
+.arch.roomy {
+  column-gap: clamp(96px, 12vw, 156px);
+  row-gap: 34px;
+  margin-top: 60px;
+  margin-bottom: 74px;
+}
+.arch .outline {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.arch text {
+  font:
+    500 14px 'Instrument Sans',
+    sans-serif;
+  fill: var(--soft);
+}
+.arch .caption {
+  font-weight: 700;
+  fill: currentColor;
+}
+@media (max-width: 760px) {
+  .arch.roomy {
+    column-gap: 20px;
+    row-gap: 52px;
+  }
+  .arch text {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .arch.roomy {
+    column-gap: 76px;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .tree .who h3 {
+    font-size: 19px;
+  }
+}
+
+/* Five columns need the space inside the boxes more than between them. */
+@media (min-width: 761px) {
+  .arch.roomy.long {
+    column-gap: clamp(64px, 7vw, 100px);
+    row-gap: 48px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .arch.roomy.long .n {
+    padding-inline: 6px;
+  }
+  .arch.roomy.long text {
+    font-size: 13px;
+  }
+}

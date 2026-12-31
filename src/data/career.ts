@@ -10,22 +10,22 @@ export const career: Role[] = [
     branches: [
       {
         label: 'Vulnerability Remediation Agents',
-        outcome: 'Code scan, Checkmarx, SCA and SonarQube, used by 20+ teams',
+        outcome: 'Used by 20+ teams',
         target: 'remediation',
       },
       {
-        label: 'MCP Server for AI Agents',
-        outcome: '30+ tools, 10+ agents',
+        label: 'Shared MCP Platform',
+        outcome: '30+ tools shared across teams',
         target: 'mcp',
       },
       {
-        label: 'Retrieval for Case Investigation',
-        outcome: 'Answers with sources',
-        target: 'rag',
+        label: 'Case Investigation Agent',
+        outcome: 'Decides whether a case is valid',
+        target: 'mcp',
       },
       {
         label: 'Recognition',
-        outcome: 'Agents featured across the bank, with interest from other countries',
+        outcome: 'Agents featured bank-wide',
       },
     ],
   },
@@ -35,13 +35,13 @@ export const career: Role[] = [
     dates: 'Aug 2023 to May 2025',
     branches: [
       {
-        label: 'Storm Narratives',
-        outcome: '2M+ records analyzed',
+        label: 'Storm Narratives Pipeline',
+        outcome: '2M+ records processed',
         target: 'research',
       },
       {
-        label: 'Geospatial Analysis App',
-        outcome: 'Automated a manual research process',
+        label: 'Automated Geospatial Analysis',
+        outcome: 'From data upload to interactive maps',
         target: 'research',
       },
       {
@@ -57,7 +57,7 @@ export const career: Role[] = [
     employer: 'CGI',
     branches: [
       {
-        label: 'Payment Reconciliation',
+        label: 'Automated Payment Reconciliation',
         outcome: '73% less manual work',
         target: 'reconciliation',
       },
@@ -70,12 +70,12 @@ export const career: Role[] = [
     employer: 'Cognizant',
     branches: [
       {
-        label: '5G Services Marketplace',
+        label: 'Digital Services Marketplace',
         outcome: '1M+ requests a day',
         target: 'marketplace',
       },
       {
-        label: 'Caching Microservice',
+        label: 'Low-Latency Caching Microservice',
         outcome: '2.2 s to under 200 ms',
         target: 'caching',
       },

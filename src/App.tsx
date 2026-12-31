@@ -25,14 +25,15 @@ export function App() {
           <ProjectGroup
             id="work"
             tone="night"
-            title="AI engineering at Bank of America"
-            intro="Simplified to what I can share publicly. Select a step to see which part does the work."
+            title="Agentic AI systems"
+            intro="Specialized agents and a shared MCP server, in use by teams across Bank of America. Diagrams are simplified for public sharing. Select a step to trace it."
             projects={projects.filter((project) => project.client === 'Bank of America')}
           />
           <ProjectGroup
             id="platforms"
             tone="day"
-            title="Cloud and payments at Verizon and PNC Bank"
+            title="Distributed cloud and payment systems"
+            intro="A marketplace serving over a million requests a day, a cache that cut response times by more than 90%, and automated payment reconciliation, built for Verizon and PNC Bank."
             projects={projects.filter((project) => project.client !== 'Bank of America')}
           />
           <Research />

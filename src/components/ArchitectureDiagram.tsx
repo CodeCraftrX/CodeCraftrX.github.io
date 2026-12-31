@@ -1,6 +1,14 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Diagram } from '../data/types'
-import { connect, connectByRail, type Box, type Connector } from './connectors'
+import {
+  connect,
+  connectByRail,
+  exchange,
+  surround,
+  type Box,
+  type Connector,
+  type Label,
+} from './connectors'
 
 const PHONE = '(max-width: 760px)'
 
@@ -11,11 +19,13 @@ interface Props {
 
 /** Boxes are laid out by CSS grid; the arrows are drawn from where the boxes land. */
 export function ArchitectureDiagram({ title, diagram }: Props) {
-  const { nodes, edges, steps } = diagram
+  const { nodes, edges, exchanges, boundary, steps } = diagram
   const crowded = Math.max(...nodes.map((node) => node.lane)) > 3
   const container = useRef<HTMLDivElement>(null)
   const boxes = useRef(new Map<string, HTMLDivElement>())
   const [connectors, setConnectors] = useState<Connector[]>([])
+  const [labels, setLabels] = useState<Label[]>([])
+  const [outline, setOutline] = useState<Box | null>(null)
   const [seen, setSeen] = useState(false)
   const [active, setActive] = useState<number | null>(null)
 
@@ -32,8 +42,30 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
       const stacked = window.matchMedia(PHONE).matches
       const style = getComputedStyle(element)
       const gap = parseFloat(stacked ? style.rowGap : style.columnGap)
-      setConnectors(
-        edges.flatMap(([from, to]) => {
+      const calls = (exchanges ?? []).flatMap(({ from, to, request, response }) => {
+        const a = measure(from)
+        const b = measure(to)
+        return a && b ? [{ from, to, ...exchange(a, b, request, response) }] : []
+      })
+      setLabels(calls.flatMap((call) => call.labels))
+      const inside = (boundary?.nodes ?? []).flatMap((id) => measure(id) ?? [])
+      setOutline(inside.length > 0 ? surround(inside, stacked ? 9 : 16, 38) : null)
+      // Requests travel along a chain of calls, then the answers come back in reverse.
+      const ordered: Connector[] = []
+      let waiting: typeof calls = []
+      const answer = () => {
+        ordered.push(...waiting.map((call) => call.arrows[1]).reverse())
+        waiting = []
+      }
+      for (const call of calls) {
+        if (waiting.length > 0 && waiting[waiting.length - 1].to !== call.from) answer()
+        ordered.push(call.arrows[0])
+        waiting.push(call)
+      }
+      answer()
+      setConnectors([
+        ...ordered,
+        ...edges.flatMap(([from, to]) => {
           const a = measure(from)
           const b = measure(to)
           if (!a || !b) return []
@@ -45,7 +77,7 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
           }
           return [connect(a, b, gap, stacked)]
         }),
-      )
+      ])
     }
     draw()
     const observer = new ResizeObserver(draw)
@@ -63,7 +95,7 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
       observer.disconnect()
       entrance.disconnect()
     }
-  }, [edges, crowded])
+  }, [edges, exchanges, boundary, crowded])
 
   const highlighted = active === null ? [] : steps[active].highlights
   const columns = Math.max(...nodes.map((node) => node.column))
@@ -73,7 +105,14 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
     <>
       <div
         ref={container}
-        className={['arch', singleLane && 'single', crowded && 'crowded', seen && 'seen']
+        className={[
+          'arch',
+          singleLane && 'single',
+          crowded && 'crowded',
+          exchanges && 'roomy',
+          columns > 4 && 'long',
+          seen && 'seen',
+        ]
           .filter(Boolean)
           .join(' ')}
         style={{ '--cols': columns } as CSSProperties}
@@ -97,11 +136,24 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
           </div>
         ))}
         <svg aria-hidden="true">
+          {boundary && outline && (
+            <>
+              <rect className="outline" {...outline} />
+              <text className="caption" x={outline.x + 16} y={outline.y + outline.height - 14}>
+                {boundary.label}
+              </text>
+            </>
+          )}
           {connectors.map(({ line, head }, index) => (
             <g key={index} style={{ '--delay': `${index * 0.28}s` } as CSSProperties}>
               <path className="line" pathLength={1} d={line} />
               <path className="head" d={head} />
             </g>
+          ))}
+          {labels.map(({ text, x, y, anchor }) => (
+            <text key={`${text}-${x}-${y}`} className="label" x={x} y={y} textAnchor={anchor}>
+              {text}
+            </text>
           ))}
         </svg>
       </div>

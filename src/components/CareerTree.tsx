@@ -6,8 +6,7 @@ export function CareerTree() {
     <section id="experience">
       <h2>Experience</h2>
       <p className="sub">
-        Each role branches into what I built there and what came of it. Select a project to see its
-        architecture.
+        Roles, projects and outcomes, most recent first. Select a project to view its architecture.
       </p>
       <i data-spine aria-hidden="true" />
       <ol className="tree">

@@ -18,20 +18,20 @@ export function CaseStudy({ project }: { project: Project }) {
       <ArchitectureDiagram title={project.title} diagram={project.diagram} />
       <div className="why">
         <div>
-          <h4>Problem</h4>
-          <p>{project.problem}</p>
+          <h4>Context</h4>
+          <p>{project.context}</p>
         </div>
         <div>
-          <h4>What I built</h4>
-          <p>{project.built}</p>
+          <h4>Solution</h4>
+          <p>{project.solution}</p>
         </div>
         <div>
-          <h4>Why this design</h4>
-          <p>{project.reasoning}</p>
+          <h4>Design decisions</h4>
+          <p>{project.decisions}</p>
         </div>
       </div>
       <p className="stack">
-        <b>Built with</b> {project.stack.join(', ')}
+        <b>Technologies</b> {project.stack.join(', ')}
       </p>
     </article>
   )

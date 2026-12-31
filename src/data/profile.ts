@@ -2,7 +2,7 @@ export const profile = {
   name: 'Abheesht Reddy Yanamala',
   headline: 'Agentic AI and Full Stack Engineer',
   pitch:
-    'I can build AI agents, set up the MCP servers that give them tools, and develop the cloud microservices and full stack applications around them. At Bank of America, my agents help engineering teams fix security vulnerabilities and have been featured bank-wide. I also bring cloud experience from Verizon and payments from PNC Bank. Bring me a slow, manual process, and I’ll help make it fast and reliable.',
+    'I design and build AI agents, the MCP servers that connect them to internal tools, and the cloud microservices and full stack applications around them. At Bank of America, my agents help engineering teams resolve security vulnerabilities and have been featured bank-wide. Earlier work includes a 5G marketplace on AWS for Verizon and payment systems for PNC Bank.',
   email: 'yanamalaabheeshtreddy@gmail.com',
   resume: 'media/Abheesht-Yanamala-Resume.pdf',
   linkedin: 'https://www.linkedin.com/in/abheesht-yanamala/',

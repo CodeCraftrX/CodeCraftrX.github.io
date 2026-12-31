@@ -3,16 +3,16 @@ import { research } from '../data/research'
 export function Research() {
   return (
     <section id="research">
-      <h2>Research at Georgia State</h2>
+      <h2>Applied research at Georgia State</h2>
       <div className="two">
         {research.map((item) => (
           <div key={item.title}>
             <h3>{item.title}</h3>
             <p>
-              {item.summary} {item.codeUrl && <a href={item.codeUrl}>View the code on GitHub</a>}
+              {item.summary} {item.codeUrl && <a href={item.codeUrl}>View source on GitHub</a>}
             </p>
             <p className="stack">
-              <b>Built with</b> {item.stack.join(', ')}
+              <b>Technologies</b> {item.stack.join(', ')}
             </p>
           </div>
         ))}

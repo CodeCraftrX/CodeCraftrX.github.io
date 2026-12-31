@@ -38,24 +38,24 @@ export const skills: SkillArea[] = [
 
 export const principles: Principle[] = [
   {
-    name: 'Ownership',
-    evidence: 'Built the remediation agents that 20+ teams now use.',
+    name: 'Own the outcome',
+    evidence: 'Delivered four remediation agents that 20+ teams now use.',
   },
   {
-    name: 'Invent and Simplify',
-    evidence: 'Turned hand reconciliation at PNC Bank into 73% less manual work.',
+    name: 'Automate the manual work',
+    evidence: 'Automated payment reconciliation at PNC Bank, reducing manual work by 73%.',
   },
   {
-    name: 'Learn and Be Curious',
+    name: 'Keep learning',
     evidence:
-      'Moved from Java and AWS to AI agents, with a master’s degree and two years of research in between.',
+      'Progressed from Java and AWS to agentic AI, with a master’s degree and two years of research along the way.',
   },
   {
-    name: 'Insist on the Highest Standards',
-    evidence: 'Every automated fix is scanned again and approved by a developer.',
+    name: 'Verify before release',
+    evidence: 'Automated fixes are re-scanned, then approved by a developer.',
   },
   {
-    name: 'Deliver Results',
-    evidence: 'Cut Verizon response times from 2.2 seconds to under 200 ms.',
+    name: 'Measure the result',
+    evidence: 'Reduced response times at Verizon from 2.2 seconds to under 200 ms.',
   },
 ]

@@ -5,5 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig(({ isSsrBuild }) => ({
   base: './',
   plugins: [react()],
-  build: { copyPublicDir: !isSsrBuild },
+  build: {
+    copyPublicDir: !isSsrBuild,
+    // The portfolio, and a page of its own for the film.
+    rolldownOptions: isSsrBuild ? {} : { input: ['index.html', 'abheesht-yanamala/index.html'] },
+  },
 }))

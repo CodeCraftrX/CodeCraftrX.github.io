@@ -5,18 +5,18 @@ export const recognition: Award[] = [
     title: 'AI agents for vulnerability remediation',
     from: 'Bank of America',
     reason:
-      'My four agents were featured on the bank’s internal website for helping 20+ teams fix vulnerabilities faster. Colleagues in other countries have since reached out about them.',
+      'Featured on the bank’s internal website for helping 20+ teams resolve vulnerabilities faster, with interest from colleagues in other countries.',
     project: 'remediation',
   },
   {
     title: 'Best Innovation Award',
     from: 'TM Forum Catalyst Program',
-    reason: 'For the 5G digital services marketplace at Verizon.',
+    reason: 'Awarded for the 5G digital services marketplace delivered for Verizon.',
     project: 'marketplace',
   },
   {
     title: 'Star Performer Award',
     from: 'Cognizant',
-    reason: 'For AWS environment setup and solving critical migration issues.',
+    reason: 'Awarded for AWS environment setup and the resolution of critical migration issues.',
   },
 ]

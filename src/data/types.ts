@@ -12,10 +12,26 @@ export interface DiagramStep {
   highlights: string[]
 }
 
+/** A call and its answer, drawn as two labelled arrows between neighbouring nodes. */
+export interface Exchange {
+  from: string
+  to: string
+  request: string
+  response: string
+}
+
+/** A dashed outline around the nodes that belong to one service. */
+export interface Boundary {
+  label: string
+  nodes: string[]
+}
+
 export interface Diagram {
   nodes: DiagramNode[]
   /** Pairs of node ids: [from, to]. */
   edges: string[][]
+  exchanges?: Exchange[]
+  boundary?: Boundary
   steps: DiagramStep[]
 }
 
@@ -25,9 +41,9 @@ export interface Project {
   client: string
   role: string
   result: { headline: string; detail: string }
-  problem: string
-  built: string
-  reasoning: string
+  context: string
+  solution: string
+  decisions: string
   stack: string[]
   diagram: Diagram
 }

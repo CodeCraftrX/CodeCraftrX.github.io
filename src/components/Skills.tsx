@@ -3,13 +3,13 @@ import { skills } from '../data/skills'
 export function Skills() {
   return (
     <section id="skills">
-      <h2>Skills</h2>
+      <h2>Technical skills</h2>
       <table>
         <thead>
           <tr>
             <th scope="col">Area</th>
-            <th scope="col">What I use</th>
-            <th scope="col">Where I used it</th>
+            <th scope="col">Technologies and practices</th>
+            <th scope="col">Applied at</th>
           </tr>
         </thead>
         <tbody>
