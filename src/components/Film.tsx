@@ -2,7 +2,7 @@ export function Film() {
   return (
     <section id="film">
       <div>
-        <h2>Project film</h2>
+        <h2>Engineering, in two minutes</h2>
         <p className="sub">
           When software works, nothing happens. A two-minute film about security gaps, slow systems
           and failed payments, and how I engineer against them.
