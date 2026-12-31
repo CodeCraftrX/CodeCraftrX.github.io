@@ -110,6 +110,7 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
           singleLane && 'single',
           crowded && 'crowded',
           exchanges && 'roomy',
+          boundary && !exchanges && 'bounded',
           columns > 4 && 'long',
           seen && 'seen',
         ]
