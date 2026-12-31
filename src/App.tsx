@@ -26,7 +26,7 @@ export function App() {
             id="work"
             tone="night"
             title="Agentic AI systems"
-            intro="Specialized agents and a shared MCP server, in use by teams across Bank of America. Diagrams are simplified for public sharing. Select a step to trace it."
+            intro="Specialized AI agents and a shared MCP server, used by teams across Bank of America. Architectures are shown at a high level."
             projects={projects.filter((project) => project.client === 'Bank of America')}
           />
           <ProjectGroup
