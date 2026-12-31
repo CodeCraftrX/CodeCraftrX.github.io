@@ -10,7 +10,7 @@ export const research: ResearchProject[] = [
   {
     title: 'Automated Geospatial Analysis',
     summary:
-      'Researchers studying dengue, other diseases and housing prices prepared files, loaded databases and ran every model by hand. I built the software that automated it. They choose a dataset, and the application runs two spatial models, compares them and maps the results for every county. Hands-on analysis became a few clicks.',
+      'Researchers studying dengue, other diseases and housing prices prepared files, loaded databases and ran every model by hand. I built the software that automated it. The application reads the available datasets from the database, validates uploaded map files, tunes two spatial models automatically, and delivers side-by-side county maps with full statistical reports. Hands-on analysis became a few clicks.',
     stack: ['Python', 'Flask', 'PostgreSQL', 'GeoPandas', 'PySAL', 'GWR and MGWR spatial models'],
     codeUrl: 'https://github.com/CodeCraftrX/geospatialDataVisualization',
   },
