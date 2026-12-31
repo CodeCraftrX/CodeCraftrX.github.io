@@ -1,6 +1,20 @@
 # Portfolio of Abheesht Reddy Yanamala
 
-My portfolio site, built with React, TypeScript and Vite, and deployed to GitHub Pages.
+**Agentic AI and Full Stack Engineer.** AI agents, MCP servers, RAG, cloud microservices and full stack applications, with the architecture behind each one.
+
+### [View the portfolio](https://codecraftrx.github.io) | [Watch the two-minute film](https://codecraftrx.github.io/abheesht-yanamala/)
+
+[![The opening of the portfolio, with the headline and portrait](public/media/preview.jpg)](https://codecraftrx.github.io)
+
+## Engineering highlights
+
+- **Architecture diagrams drawn from data.** Each system is described as a list of parts and connections. One component lays it out, draws the arrows and lets visitors step through the flow.
+- **One diagram, every screen.** On a phone, the same data turns to run from top to bottom, so nothing needs a second version.
+- **Fast first load.** Pages are rendered at build time, so the full text appears before any JavaScript runs.
+- **Automated delivery.** Every push is type-checked, built and deployed by GitHub Actions.
+- **Few dependencies.** React is the only library that ships to the browser. The diagrams, animation and layout are written from scratch.
+
+Built with React, TypeScript, Vite, CSS and SVG. Hosted on GitHub Pages.
 
 ## Run it locally
 
