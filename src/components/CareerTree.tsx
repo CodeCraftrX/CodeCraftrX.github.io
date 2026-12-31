@@ -5,7 +5,9 @@ export function CareerTree() {
   return (
     <section id="experience">
       <h2>Experience</h2>
-      <p className="sub">From telecom and banking platforms to agentic AI.</p>
+      <p className="sub">
+        5+ years of engineering, from telecom and banking platforms to agentic AI.
+      </p>
       <i data-spine aria-hidden="true" />
       <ol className="tree">
         {career.map((role) => (

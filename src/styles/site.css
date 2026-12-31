@@ -945,3 +945,14 @@ tbody th,
     font-size: 13px;
   }
 }
+
+/* Room for the college name on two lines. The trunk ends at the last dot. */
+@media (min-width: 1280px) {
+  .tree {
+    grid-template-columns: 1.24fr 1.12fr 1fr 1.08fr 234px;
+    gap: 0 26px;
+  }
+  .tree::before {
+    right: 214px;
+  }
+}

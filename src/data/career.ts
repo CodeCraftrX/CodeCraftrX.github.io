@@ -20,12 +20,12 @@ export const career: Role[] = [
       },
       {
         label: 'Case Investigation Agent',
-        outcome: 'Determines whether a case is valid',
+        outcome: 'Evidence-based decisions with RAG',
         target: 'mcp',
       },
       {
         label: 'Recognition',
-        outcome: 'Agents featured bank-wide',
+        outcome: 'Featured on the bank’s internal website',
       },
     ],
   },
@@ -41,7 +41,7 @@ export const career: Role[] = [
       },
       {
         label: 'Automated Geospatial Analysis',
-        outcome: 'Manual research, automated in a few clicks',
+        outcome: 'From manual analysis to a few clicks',
         target: 'research',
       },
       {
@@ -60,6 +60,10 @@ export const career: Role[] = [
         label: 'Automated Payment Reconciliation',
         outcome: '73% less manual work',
         target: 'reconciliation',
+      },
+      {
+        label: 'Legacy Application Modernization',
+        outcome: 'Converted to React, with faster page loads',
       },
     ],
   },
