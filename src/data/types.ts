@@ -56,7 +56,7 @@ export interface Branch {
 
 export interface Role {
   place: string
-  title: string
+  title?: string
   dates: string
   employer?: string
   branches: Branch[]

@@ -91,8 +91,7 @@ export const career: Role[] = [
   },
   {
     place: 'Sree Vidyanikethan Engineering College',
-    title: 'B.Tech in Computer Science',
-    dates: '2015 to 2019',
-    branches: [],
+    dates: 'Jun 2015 to May 2019',
+    branches: [{ label: 'B.Tech in Computer Science', outcome: 'Completed 2019' }],
   },
 ]

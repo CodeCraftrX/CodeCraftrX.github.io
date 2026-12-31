@@ -12,7 +12,7 @@ export function CareerTree() {
           <li className="role" key={role.place}>
             <div className="who">
               <h3>{role.place}</h3>
-              <p>{role.title}</p>
+              {role.title && <p>{role.title}</p>}
               <p className="d">
                 {role.dates}
                 {role.employer && (
