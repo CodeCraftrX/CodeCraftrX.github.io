@@ -378,16 +378,16 @@ export const projects: Project[] = [
     context:
       'In the Global Payments internet banking application, reconciling payments with ledger records depended on manual comparison.',
     solution:
-      'Python and Flask APIs that compare payment records with ledger records automatically, and a React interface where users review the results. Delivered end to end, from the API to the screen.',
+      'Python FastAPI services that compare payment records with ledger records automatically, and a React interface where users review the results. Delivered end to end, from the API to the screen.',
     decisions:
       'Users sign in through OAuth 2.0, and the interface sends the signed JWT with every request. The API validates that token, then role-based access control decides which payment data and actions the user can reach. The check runs on the server, before any payment data is returned.',
-    stack: ['Python', 'Flask', 'React', 'OAuth 2.0', 'JWT', 'role-based access control'],
+    stack: ['Python', 'FastAPI', 'React', 'OAuth 2.0', 'JWT', 'role-based access control'],
     diagram: {
       nodes: [
         { id: 'u', column: 1, lane: 1, label: 'User', detail: 'Reviews payments' },
         { id: 'w', column: 2, lane: 1, label: 'React UI', detail: 'Global Payments' },
         { id: 'o', column: 2, lane: 2, label: 'OAuth 2.0', detail: 'Issues a JWT' },
-        { id: 'a', column: 3, lane: 1, label: 'Flask API', detail: 'Validates the JWT' },
+        { id: 'a', column: 3, lane: 1, label: 'FastAPI', detail: 'Validates the JWT' },
         { id: 'r', column: 4, lane: 1, label: 'Role-based access', detail: 'To payment data' },
         { id: 'e', column: 4, lane: 2, label: 'Reconcile', detail: 'Compares records' },
         { id: 'p', column: 5, lane: 1, label: 'Payments', detail: 'Payment records' },

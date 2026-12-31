@@ -63,7 +63,7 @@ export const career: Role[] = [
       },
       {
         label: 'Legacy Application Modernization',
-        outcome: 'Converted to React, with faster page loads',
+        outcome: 'Decoupled into a React frontend and a separate backend',
       },
     ],
   },

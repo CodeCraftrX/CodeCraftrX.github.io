@@ -9,8 +9,8 @@ export const skills: SkillArea[] = [
   },
   {
     area: 'Microservices and APIs',
-    items: 'Microservice design, API development, Java, Spring Boot, Python, Flask, FastAPI',
-    usedAt: 'Bank of America, PNC Bank, Verizon',
+    items: 'Microservice design, API development, Java, Spring Boot, Python, FastAPI, Flask',
+    usedAt: 'Bank of America, PNC Bank, Verizon, Georgia State',
   },
   {
     area: 'Frontend',
