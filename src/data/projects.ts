@@ -124,7 +124,7 @@ export const projects: Project[] = [
     context:
       'AI agents built by different teams need controlled access to internal tools. Integrating every agent with every tool separately duplicates effort and makes access harder to govern.',
     solution:
-      'A Python MCP server built with FastMCP and integrated with the agent orchestrator. Our team operates it and adds tools for agents built by other teams. Our own agent investigates cases: it follows a human investigator’s process, retrieves evidence from past cases, notes, policies and procedures (RAG), and decides whether the case is valid.',
+      'A Python MCP server built with FastMCP and integrated with the agent orchestrator. Our team operates it and adds tools for agents built by other teams. Our own agent acts as the investigator and follows the same steps a human would: it reviews the case details, uses RAG to find relevant past cases, notes, policies and procedures, weighs the evidence, and decides whether the case is valid.',
     decisions:
       'Each tool is integrated once and governed in one place, with token and role checks before every call. The investigation agent bases its decisions on retrieved evidence and cites its sources, so investigators can verify the outcome.',
     stack: [
@@ -198,7 +198,7 @@ export const projects: Project[] = [
       ],
       steps: [
         {
-          label: 'Case registered',
+          label: 'Case details reviewed',
           highlights: ['i'],
         },
         {
@@ -210,7 +210,7 @@ export const projects: Project[] = [
           highlights: ['m', 'k'],
         },
         {
-          label: 'Evidence retrieved',
+          label: 'RAG finds the evidence',
           highlights: ['r'],
         },
         {
