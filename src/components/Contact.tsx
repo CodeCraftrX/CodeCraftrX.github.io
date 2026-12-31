@@ -3,10 +3,10 @@ import { profile } from '../data/profile'
 export function Contact() {
   return (
     <footer id="contact">
-      <h2>Get in touch</h2>
+      <h2>What should we build next?</h2>
       <p className="sub">
-        I am interested in agentic AI and full stack engineering roles, and would be glad to discuss
-        any of these systems in more detail.
+        I am open to agentic AI and full stack engineering roles. Ask me about any system on this
+        page.
       </p>
       <a className="mail" href={`mailto:${profile.email}`}>
         {profile.email}

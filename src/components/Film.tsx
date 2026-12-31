@@ -4,7 +4,8 @@ export function Film() {
       <div>
         <h2>Project film</h2>
         <p className="sub">
-          A two-minute animated film about the failures these systems were designed to prevent.
+          When software works, nothing happens. A two-minute animated film about the failures these
+          systems prevent.
         </p>
       </div>
       <video

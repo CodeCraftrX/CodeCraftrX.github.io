@@ -35,7 +35,7 @@ export const projects: Project[] = [
           column: 1,
           lane: 2.5,
           label: 'Scan findings',
-          detail: 'Surfaced in the IDE',
+          detail: 'Shown in the editor',
         },
         {
           id: 's',
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     context:
       'Verizon customers needed a single marketplace to order 5G services and have them provisioned, on a platform that could absorb changes in demand.',
     solution:
-      'Java and Spring Boot microservices on AWS. Cognito manages sign-in and API Gateway routes each request to the right API. The Spring Boot applications run in containers on Fargate, Lambda handles smaller functions, and data is stored in DynamoDB and S3.',
+      'Java and Spring Boot microservices on AWS. Cognito manages sign-in and API Gateway routes each request to the right API. The Spring Boot applications run in containers on Fargate, Lambda runs the serverless functions, and data is stored in DynamoDB and S3.',
     decisions:
       'As traffic grows, auto scaling adds containers and the load balancer distributes requests across the healthy ones. CloudWatch provides the monitoring and logs needed to operate the platform.',
     stack: [
@@ -267,28 +267,28 @@ export const projects: Project[] = [
           column: 2,
           lane: 2,
           label: 'API Gateway',
-          detail: 'Routes to the right API',
+          detail: 'Routes each request',
         },
         {
           id: 'l',
           column: 3,
           lane: 1,
           label: 'Lambda',
-          detail: 'Runs small functions',
+          detail: 'Serverless functions',
         },
         {
           id: 'b',
           column: 3,
           lane: 3,
           label: 'Load balancer',
-          detail: 'Spreads the traffic',
+          detail: 'Distributes traffic',
         },
         {
           id: 'f',
           column: 4,
           lane: 3,
           label: 'Fargate',
-          detail: 'Runs app containers',
+          detail: 'Runs the containers',
         },
         {
           id: 'd',
@@ -337,9 +337,15 @@ export const projects: Project[] = [
         { id: 'u', column: 1, lane: 1, label: 'User', detail: 'Through the application' },
         { id: 'a', column: 2, lane: 1, label: 'Service API', detail: 'Spring Boot' },
         { id: 'r', column: 3, lane: 1, label: 'Redis replica', detail: 'Serves reads' },
-        { id: 's', column: 1, lane: 2, label: 'Third-party systems', detail: 'Slow to respond' },
+        {
+          id: 's',
+          column: 1,
+          lane: 2,
+          label: 'Third-party systems',
+          detail: 'High response times',
+        },
         { id: 'j', column: 2, lane: 2, label: 'Scheduled jobs', detail: 'Cron, Spring Boot' },
-        { id: 'p', column: 3, lane: 2, label: 'Redis primary', detail: 'Takes writes' },
+        { id: 'p', column: 3, lane: 2, label: 'Redis primary', detail: 'Handles writes' },
       ],
       edges: [
         ['s', 'j'],
@@ -355,8 +361,8 @@ export const projects: Project[] = [
         { label: 'User sends a request', highlights: ['u', 'a'] },
         { label: 'API reads the cache', highlights: ['a', 'r'] },
         { label: 'Response returns from cache', highlights: ['r', 'a', 'u'] },
-        { label: 'Jobs collect fresh data', highlights: ['s', 'j'] },
-        { label: 'Cache is updated', highlights: ['p', 'r'] },
+        { label: 'Jobs collect new data', highlights: ['s', 'j'] },
+        { label: 'Cache is refreshed', highlights: ['p', 'r'] },
       ],
     },
   },
