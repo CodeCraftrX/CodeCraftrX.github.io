@@ -16,10 +16,10 @@ export function Hero() {
           <a className="btn o" href={profile.resume} target="_blank" rel="noopener">
             Resume
           </a>
-          <a className="btn o" href={profile.linkedin}>
+          <a className="btn o" href={profile.linkedin} target="_blank" rel="noopener">
             LinkedIn
           </a>
-          <a className="btn o" href={profile.github}>
+          <a className="btn o" href={profile.github} target="_blank" rel="noopener">
             GitHub
           </a>
         </div>
